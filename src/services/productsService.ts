@@ -91,6 +91,37 @@ class ProductsService {
     };
   }
 
+  add(product: ProductItem): void {
+    this.saveProduct(product);
+  }
+
+  update(product: ProductItem): void {
+    this.saveProduct(product);
+  }
+
+  delete(id: string): void {
+    this.deleteProduct(id);
+  }
+
+  updateHomePageConfig(config: HomePageConfig): void {
+    this.saveHomePageConfig(config);
+  }
+
+  setOnlineCheckoutEnabled(enabled: boolean): void {
+    const conf = this.getHomePageConfig();
+    conf.isOnlineCheckoutEnabled = enabled;
+    this.saveHomePageConfig(conf);
+  }
+
+  toggleHeroFeatured(productId: string): void {
+    const list = this.getAll();
+    const updated = list.map(p => ({
+      ...p,
+      isFeatured: p.id === productId ? !p.isFeatured : p.isFeatured
+    }));
+    this.saveAll(updated);
+  }
+
   resetToDefault(): void {
     if (typeof window !== 'undefined') {
       localStorage.setItem(PRODUCTS_KEY, JSON.stringify(INITIAL_PRODUCTS));
@@ -102,3 +133,4 @@ class ProductsService {
 }
 
 export const productsService = new ProductsService();
+

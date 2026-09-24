@@ -48,12 +48,63 @@ export interface StoreCategory {
   icon: string;
 }
 
+export interface CategoryItem {
+  id: string;
+  slug: ProductCategory;
+  name: string;
+  description: string;
+  icon: string;
+  image?: string;
+  order: number;
+  active: boolean;
+}
+
+export interface BrandItem {
+  id: string;
+  name: string;
+  country: string;
+  logo?: string;
+  description: string;
+  featured: boolean;
+  productsCount?: number;
+  website?: string;
+}
+
+export interface Coupon {
+  id: string;
+  code: string;
+  discountType: 'percentage' | 'fixed';
+  discountValue: number;
+  minOrderValue?: number;
+  active: boolean;
+  usageCount: number;
+  validUntil?: string;
+}
+
+export interface MediaAsset {
+  id: string;
+  name: string;
+  category: 'products' | 'tattoos' | 'piercings' | 'studio' | 'banners';
+  url: string;
+  size?: string;
+  createdAt: string;
+}
+
 export interface HomePageConfig {
   announcementText: string;
+  announcementActive?: boolean;
   heroTitle: string;
   heroSubtitle: string;
   heroBadge: string;
   heroButtonText: string;
+  heroFeaturedProductId?: string;
+  heroCustomImage?: string;
+  isOnlineCheckoutEnabled?: boolean;
+  pixDiscountPercentage?: number;
+  pixKey?: string;
+  pixKeyType?: 'cnpj' | 'email' | 'phone' | 'random';
+  pixReceiverName?: string;
+  pixBankName?: string;
   whatsappNumber: string;
   whatsappDisplay: string;
   storeAddress: string;
@@ -114,6 +165,7 @@ export interface Order {
   paymentMethod: 'pix' | 'credit_card' | 'whatsapp';
   deliveryMethod: 'pickup_liberty' | 'express_df' | 'correios_sedex';
   trackingCode?: string;
+  nfeNumber?: string;
+  nfeKey?: string;
   notes?: string;
 }
-

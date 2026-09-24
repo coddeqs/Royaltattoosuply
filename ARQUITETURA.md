@@ -76,14 +76,18 @@ Royaltattoosuply/
 │   │   └── products.ts                # Base inicial de produtos certificados
 │   ├── services/
 │   │   ├── authService.ts             # Serviço de autenticação e contas
-│   │   ├── ordersService.ts           # Serviço de pedidos e despacho
+│   │   ├── brandsService.ts           # Serviço de marcas oficiais e fornecedores
+│   │   ├── categoriesService.ts       # Serviço de categorias e seções temáticas
+│   │   ├── couponsService.ts          # Serviço de cupons de desconto e campanhas
+│   │   ├── mediaService.ts            # Serviço de biblioteca de fotos e assets
+│   │   ├── ordersService.ts           # Serviço de pedidos, DANFE e rastreio
 │   │   └── productsService.ts         # Serviço de inventário e config
 │   ├── types.ts                       # Tipagem TypeScript centralizada
 │   ├── App.tsx                        # Orquestrador central e roteamento de views
 │   ├── index.css                      # Tailwind v4 e tipografia Cinzel
 │   └── main.tsx                       # Ponto de entrada React
 ├── ARQUITETURA.md                     # Este documento técnico
-├── PAINEL_ADMIN.md                    # Manual do administrador
+├── PAINEL_ADMIN.md                    # Manual do administrador (11 módulos)
 ├── GUIA_ESTILO_LUXO.md                # Diretrizes de design e identidade visual
 └── README.md                          # Visão geral do repositório
 ```
@@ -107,7 +111,16 @@ O `Header.tsx` reproduz a física de rolagem do projeto **IV-Relojoalheria**:
 
 ## 4. Gestão de Estado & Serviços Reativos
 
-Cada serviço opera de maneira isolada e thread-safe no frontend:
+Cada serviço opera com o padrão Publisher-Subscriber de forma desacoplada:
+
+1. **`authService.ts`**: Sessão de usuário em `royal_active_user_v1`, contas registradas em `royal_registered_users_v1`, permissões de `admin` e `customer`.
+2. **`ordersService.ts`**: Pedidos e histórico em `royal_orders_v1`, status (`pending`, `paid`, `preparing`, `shipped`, `delivered`, `cancelled`), código de rastreamento Sedex e emissão de espelho DANFE (NF-e).
+3. **`productsService.ts`**: Catálogo de itens certificados em `royal_products_data_v2`, controle de estoque, especificações ANVISA e configurações da vitrine.
+4. **`brandsService.ts`**: Cadastro e curadoria de marcas internacionais em `royal_brands_v1` (Dynamic, Cheyenne, Electric Ink, Iron Works, etc.).
+5. **`categoriesService.ts`**: Estrutura dos departamentos e seções em `royal_categories_v1`.
+6. **`couponsService.ts`**: Regras de desconto e campanhas promocionais em `royal_coupons_v1`.
+7. **`mediaService.ts`**: Banco de fotografias de produtos, tatuagens e estúdio em `royal_media_assets_v1`.
+
 
 ### `authService.ts`
 - **Sessão do Usuário**: Persistida em `royal_active_user_v1`.
