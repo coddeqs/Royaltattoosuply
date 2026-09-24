@@ -1,5 +1,5 @@
 import React from 'react';
-import { Sparkles, Calendar, Award, MapPin, MessageCircle, ArrowRight, ShieldCheck, Check } from 'lucide-react';
+import { ArrowRight, MapPin, Clock, Phone, Mail } from 'lucide-react';
 import { HomePageConfig } from '../types';
 
 interface StudioCoworkingSectionProps {
@@ -10,185 +10,106 @@ export const StudioCoworkingSection: React.FC<StudioCoworkingSectionProps> = ({
   homeConfig,
 }) => {
   return (
-    <section id="studio-coworking" className="py-20 px-4 sm:px-6 bg-[#0a0c13] border-t border-b border-[#c59b27]/20 relative overflow-hidden">
-      {/* Glow decorative background */}
-      <div className="absolute top-1/2 left-0 w-96 h-96 bg-[#c59b27]/5 rounded-full blur-[140px] pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#c59b27]/5 rounded-full blur-[140px] pointer-events-none" />
+    <section id="studio-coworking" className="w-full bg-[#06070a] border-t border-b border-white/10 scroll-mt-20">
+      {/* Full-width strip: Coworking & Bancadas */}
+      <div className="w-full grid grid-cols-1 lg:grid-cols-2">
+        {/* Left: Image Container */}
+        <div className="w-full min-h-[460px] sm:min-h-[580px] bg-[#0c0d12] border-b lg:border-b-0 lg:border-r border-white/10 wix-img-container">
+          <img
+            src="/products/bancada-royal-studio.png"
+            alt="Bancadas Royal Studio Liberty Mall"
+            className="w-full h-full object-cover filter contrast-105 brightness-95"
+          />
+        </div>
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#181a26] border border-[#c59b27]/30 text-amber-300 text-xs font-mono uppercase tracking-wider mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-[#f5d77f]" />
-            <span>Royal Studio • Liberty Mall Asa Norte</span>
-          </div>
+        {/* Right: Editorial Content */}
+        <div className="flex flex-col justify-center px-8 sm:px-14 lg:px-20 py-16 lg:py-24 max-w-2xl bg-[#08090c]">
+          <p className="text-[11px] tracking-[0.3em] uppercase text-[#c59b27] font-medium mb-3">
+            Espaço Profissional • Liberty Mall
+          </p>
 
-          <h2 className="font-['Cinzel'] text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-            TATUAGEM REALISTA,{' '}
-            <span className="gold-gradient-text">JOALHERIA & COWORKING</span>
+          <h2 className="font-['Cinzel'] text-3xl sm:text-4xl lg:text-5xl font-normal text-white tracking-[0.08em] leading-tight mb-6">
+            BANCADAS & COWORKING
           </h2>
 
-          <p className="mt-4 text-zinc-300 text-sm sm:text-base font-light leading-relaxed">
-            Muito mais do que uma distribuidora. O Royal Tattoo Studio é um centro integrado de arte corporal, joalheria em titânio e coworking profissional para tatuadores residentes e convidados (Guest Spot).
+          <p className="text-zinc-300 text-sm sm:text-base font-light leading-relaxed mb-8">
+            Infraestrutura completa de alto padrão no Shopping Liberty Mall para tatuadores residentes e convidados (Guest Spot). Trabalhe no ponto mais nobre da Asa Norte com recepção climatizada e suporte total.
           </p>
-        </div>
 
-        {/* 3 Pillars Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {/* Card 1: Tatuagem Realista */}
-          <div className="group rounded-3xl bg-[#11131e] border border-zinc-800/80 hover:border-[#c59b27]/40 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl hover:shadow-2xl hover:shadow-amber-500/5">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-5 border border-amber-500/20 group-hover:scale-110 transition-transform">
-                <Award className="w-6 h-6" />
-              </div>
-              <h3 className="font-['Cinzel'] text-xl font-bold text-white mb-2">
-                Tatuagem Realista & Autoral
-              </h3>
-              <p className="text-xs text-zinc-400 leading-relaxed font-light mb-4">
-                Especialistas em projetos realistas de grande escala, micro-realismo, preto & cinza sombreado e coberturas complexas. Artistas premiados com portfólio de excelência.
-              </p>
-              <ul className="space-y-2 text-xs text-zinc-300">
-                <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#c59b27]" />
-                  <span>Projetos 100% exclusivos e personalizados</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#c59b27]" />
-                  <span>Agenda aberta para novos projetos</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#c59b27]" />
-                  <span>Pigmentos originais com alta retenção</span>
-                </li>
-              </ul>
+          <div className="space-y-3.5 mb-10 text-xs text-zinc-300 font-light">
+            <div className="flex items-center gap-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#c59b27]" />
+              <span>Maca profissional reclinável, mocho ergonômico e bancada inox</span>
             </div>
-
-            <div className="pt-6 border-t border-zinc-800/80 mt-6">
-              <a
-                href={homeConfig.instagramStudio}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 transition-colors uppercase tracking-wider"
-              >
-                <span>Ver Portfólio @royaltattoo.studio</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
+            <div className="flex items-center gap-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#c59b27]" />
+              <span>Iluminação de estúdio profissional para fotos em alta resolução</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#c59b27]" />
+              <span>Autoclavação, descarte biológico hospitalar e alvará sanitário</span>
+            </div>
+            <div className="flex items-center gap-3">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#c59b27]" />
+              <span>Acesso direto à loja de supply para reposição instantânea de materiais</span>
             </div>
           </div>
 
-          {/* Card 2: Piercing de Luxo & Joias */}
-          <div className="group rounded-3xl bg-[#11131e] border border-zinc-800/80 hover:border-[#c59b27]/40 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl hover:shadow-2xl hover:shadow-amber-500/5">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-400 flex items-center justify-center mb-5 border border-amber-500/20 group-hover:scale-110 transition-transform">
-                <Sparkles className="w-6 h-6" />
-              </div>
-              <h3 className="font-['Cinzel'] text-xl font-bold text-white mb-2">
-                Body Piercing & Alta Joalheria
-              </h3>
-              <p className="text-xs text-zinc-400 leading-relaxed font-light mb-4">
-                Perfurações com técnicas assépticas hospitalares e joalheria de titânio grau implante (ASTM F-136) e ouro 18k. Sob comando do piercer especialista John Moura.
-              </p>
-              <ul className="space-y-2 text-xs text-zinc-300">
-                <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#c59b27]" />
-                  <span>Titânio ASTM F-136 e Ouro 18k</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#c59b27]" />
-                  <span>Atendimento com @johnmoura.piercer</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#c59b27]" />
-                  <span>Cicatrização acompanhada passo a passo</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="pt-6 border-t border-zinc-800/80 mt-6">
-              <a
-                href={`https://wa.me/${homeConfig.whatsappNumber}?text=${encodeURIComponent('Olá! Gostaria de agendar um horário para Piercing / Joalheria.')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-amber-300 hover:text-amber-200 transition-colors uppercase tracking-wider"
-              >
-                <span>Agendar Horário de Piercing</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </a>
-            </div>
-          </div>
-
-          {/* Card 3: Coworking & Cursos */}
-          <div className="group rounded-3xl bg-gradient-to-b from-[#161828] to-[#11131e] border border-[#c59b27]/40 p-6 flex flex-col justify-between transition-all duration-300 hover:-translate-y-1.5 shadow-xl hover:shadow-2xl hover:shadow-amber-500/10">
-            <div>
-              <div className="w-12 h-12 rounded-2xl bg-amber-500/20 text-[#f5d77f] flex items-center justify-center mb-5 border border-amber-500/40 group-hover:scale-110 transition-transform">
-                <Calendar className="w-6 h-6" />
-              </div>
-              <div className="flex items-center justify-between mb-1">
-                <h3 className="font-['Cinzel'] text-xl font-bold text-white">
-                  Coworking & Cursos
-                </h3>
-                <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">
-                  Vagas Abertas
-                </span>
-              </div>
-              <p className="text-xs text-zinc-400 leading-relaxed font-light mb-4">
-                Locação de bancadas completas para artistas residentes e guests com suporte total. Cursos de tatuagem e piercing para quem busca profissionalização de alto nível.
-              </p>
-              <ul className="space-y-2 text-xs text-zinc-300">
-                <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#c59b27]" />
-                  <span>Infraestrutura completa: macas, mochos, autoclave</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#c59b27]" />
-                  <span>Descarte biológico hospitalar incluso</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Check className="w-3.5 h-3.5 text-[#c59b27]" />
-                  <span>Localização central: Liberty Mall Asa Norte</span>
-                </li>
-              </ul>
-            </div>
-
-            <div className="pt-6 border-t border-zinc-800/80 mt-6">
-              <a
-                href={`https://wa.me/${homeConfig.whatsappNumber}?text=${encodeURIComponent('Olá! Gostaria de informações sobre locação de Bancada / Guest Spot ou Cursos.')}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#c59b27] to-[#d4af37] text-black font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all shadow-md shadow-amber-500/10 hover:shadow-amber-500/30"
-              >
-                <MessageCircle className="w-4 h-4" />
-                <span>Reservar Bancada / Informações</span>
-              </a>
-            </div>
+          <div>
+            <a
+              href={`https://wa.me/${homeConfig.whatsappNumber}?text=${encodeURIComponent('Olá! Gostaria de consultar disponibilidade para locação de Bancada / Guest Spot no Liberty Mall.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-8 py-3.5 bg-white hover:bg-zinc-200 text-black font-semibold text-xs uppercase tracking-[0.2em] transition-all cursor-pointer inline-flex items-center gap-2"
+            >
+              <span>Consultar Vagas de Bancada</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </a>
           </div>
         </div>
+      </div>
 
-        {/* Location Banner */}
-        <div className="mt-12 p-6 rounded-3xl bg-[#0f111a] border border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-6">
-          <div className="flex items-center gap-4">
-            <div className="p-3.5 rounded-2xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
-              <MapPin className="w-6 h-6" />
-            </div>
-            <div>
-              <h4 className="text-sm font-bold text-white">Venha tomar um café em nosso espaço</h4>
-              <p className="text-xs text-zinc-400 mt-0.5">
-                {homeConfig.storeAddress}
-              </p>
-              <p className="text-[11px] text-zinc-500 font-mono mt-1">
-                {homeConfig.businessHours}
-              </p>
-            </div>
+      {/* Location Bar (Nossa Loja) */}
+      <div id="nossa-loja" className="w-full border-t border-white/10 bg-[#08090c] py-16 px-6 sm:px-12">
+        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div>
+            <span className="text-[10px] tracking-[0.35em] uppercase text-[#c59b27] font-medium block mb-2">
+              Endereço
+            </span>
+            <h4 className="font-['Cinzel'] text-xl font-normal text-white mb-2">
+              Shopping Liberty Mall
+            </h4>
+            <p className="text-xs text-zinc-400 font-light leading-relaxed">
+              {homeConfig.storeAddress}
+            </p>
           </div>
 
-          <a
-            href="https://maps.google.com/?q=Shopping+Liberty+Mall+Brasilia"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="px-5 py-2.5 rounded-full bg-zinc-900 hover:bg-zinc-800 text-amber-300 text-xs font-semibold uppercase tracking-wider border border-zinc-700 hover:border-amber-400/40 flex-shrink-0 transition-all"
-          >
-            Como Chegar no Maps
-          </a>
+          <div>
+            <span className="text-[10px] tracking-[0.35em] uppercase text-[#c59b27] font-medium block mb-2">
+              Funcionamento
+            </span>
+            <h4 className="font-['Cinzel'] text-xl font-normal text-white mb-2">
+              Horários
+            </h4>
+            <p className="text-xs text-zinc-400 font-light leading-relaxed">
+              Segunda a Sexta : 09:00 às 21:00<br />
+              Domingo: Somente horários agendados
+            </p>
+          </div>
+
+          <div>
+            <span className="text-[10px] tracking-[0.35em] uppercase text-[#c59b27] font-medium block mb-2">
+              Canais Oficiais
+            </span>
+            <h4 className="font-['Cinzel'] text-xl font-normal text-white mb-2">
+              Atendimento
+            </h4>
+            <p className="text-xs text-zinc-400 font-light leading-relaxed">
+              Tel: (61) 99664-9937<br />
+              Email: tattooesupply@gmail.com<br />
+              Instagram: @royaltattoo.studio
+            </p>
+          </div>
         </div>
       </div>
     </section>

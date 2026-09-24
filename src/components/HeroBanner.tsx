@@ -1,7 +1,6 @@
 import React from 'react';
-import { Sparkles, MessageCircle, ChevronDown, CheckCircle2, ShieldCheck, Truck } from 'lucide-react';
+import { ArrowRight, ChevronDown } from 'lucide-react';
 import { HomePageConfig } from '../types';
-import { RoyalLogo } from './RoyalLogo';
 
 interface HeroBannerProps {
   homeConfig: HomePageConfig;
@@ -13,129 +12,70 @@ interface HeroBannerProps {
 export const HeroBanner: React.FC<HeroBannerProps> = ({
   homeConfig,
   onExploreClick,
-  onCoworkingClick,
   onNavigateSection,
 }) => {
   return (
-    <section id="top" className="relative min-h-[620px] lg:min-h-[700px] flex items-center justify-center overflow-hidden border-b border-[#c59b27]/20">
-      {/* Background Image from Wix with overlay */}
-      <div className="absolute inset-0 z-0">
-        <img
-          src="/hero_tattoo_bg.jpg"
-          alt="Royal Arte e Joias Ambience"
-          className="w-full h-full object-cover object-center scale-105 transform filter brightness-45 contrast-125"
-        />
-        {/* Multilayered Atmospheric Gradients */}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#090a0f] via-[#090a0f]/80 to-[#090a0f]/45" />
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#090a0f_85%)]" />
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[380px] bg-[#c59b27]/12 rounded-full blur-[140px] pointer-events-none" />
-      </div>
+    <section 
+      id="top" 
+      className="relative min-h-[85vh] sm:min-h-[90vh] flex items-center justify-center overflow-hidden parallax-strip border-b border-white/10"
+      style={{ backgroundImage: `url('/hero_tattoo_bg.jpg')` }}
+    >
+      {/* Dark Luxury Vignette & Scrim (like high-end Wix strips) */}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#08090c] via-[#08090c]/70 to-[#08090c]/50" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,transparent_0%,#08090c_85%)]" />
 
-      {/* Main Hero Content */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-16 text-center flex flex-col items-center">
-        {/* Prominent Logo Mark */}
-        <div className="mb-6 transform hover:scale-105 transition-transform duration-300">
-          <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl overflow-hidden border-2 border-[#c59b27]/60 shadow-[0_0_40px_rgba(197,155,39,0.35)] bg-black p-0.5">
-            <img
-              src="/royal_logo.png"
-              alt="Royal Arte e Joias Logo Oficial"
-              className="w-full h-full object-cover"
-            />
-          </div>
-        </div>
+      {/* Main Content */}
+      <div className="relative z-10 max-w-4xl mx-auto px-6 py-24 text-center flex flex-col items-center">
+        {/* Subtle Luxury Eyebrow (No AI Sparkles, No Pills) */}
+        <p className="text-[11px] sm:text-xs tracking-[0.35em] uppercase text-[#c59b27] font-medium mb-6">
+          Estúdio de Arte Corporal & Distribuidora Oficial
+        </p>
 
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#161822]/90 border border-[#c59b27]/40 shadow-lg shadow-amber-500/10 mb-4 backdrop-blur-md">
-          <Sparkles className="w-3.5 h-3.5 text-[#f5d77f]" />
-          <span className="text-[11px] sm:text-xs font-mono tracking-widest text-[#f5d77f] uppercase font-bold">
-            ROYAL ARTE E JOIAS • TATTOO STUDIO & SUPPLY
-          </span>
-        </div>
-
-        {/* Title */}
-        <h1 className="font-['Cinzel'] text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white max-w-4xl leading-[1.12] mb-5 drop-shadow-2xl">
-          ARTE CORPORAL, JOIAS &{' '}
-          <span className="gold-gradient-text drop-shadow-[0_4px_24px_rgba(212,175,55,0.4)]">
-            SUPPLY PROFISSIONAL
-          </span>
+        {/* Majestic Title */}
+        <h1 className="font-['Cinzel'] text-4xl sm:text-6xl lg:text-7xl font-normal tracking-[0.12em] text-white leading-[1.1] mb-6">
+          ROYAL ARTE E JOIAS
         </h1>
 
         {/* Subtitle directly from Wix */}
-        <p className="text-zinc-200 text-sm sm:text-base lg:text-lg max-w-2xl font-light leading-relaxed mb-8 text-zinc-300/95">
+        <p className="text-zinc-300 text-sm sm:text-base lg:text-lg max-w-2xl font-light leading-relaxed mb-10 tracking-wide text-zinc-300/90">
           Conheça nossas artes corporais exclusivas, feitas com materiais de alta qualidade e design único para expressar sua individualidade.
         </p>
 
-        {/* Action Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-3.5 w-full max-w-md sm:max-w-none">
+        {/* Minimalist Action Buttons */}
+        <div className="flex flex-wrap items-center justify-center gap-4 w-full max-w-lg">
           <button
             onClick={onExploreClick}
-            className="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-[#c59b27] via-[#d4af37] to-[#e4c055] text-black font-extrabold text-xs uppercase tracking-wider shadow-xl shadow-amber-500/25 hover:shadow-amber-500/40 hover:scale-[1.02] active:scale-95 transition-all duration-200"
+            className="w-full sm:w-auto px-8 py-3.5 bg-[#c59b27] hover:bg-[#d8ae35] text-black font-semibold text-xs uppercase tracking-[0.2em] transition-all duration-300 cursor-pointer shadow-lg shadow-black/60"
           >
-            {homeConfig.heroButtonText}
+            Ver Produtos para Tatuagem
           </button>
 
           <button
             onClick={() => onNavigateSection('tatuagens-section')}
-            className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-zinc-900/90 hover:bg-zinc-800 text-zinc-100 font-semibold text-xs uppercase tracking-wider border border-zinc-700 hover:border-amber-400/50 flex items-center justify-center gap-2 transition-all duration-200"
+            className="w-full sm:w-auto px-8 py-3.5 bg-transparent hover:bg-white/10 text-white font-medium text-xs uppercase tracking-[0.2em] border border-white/30 hover:border-white transition-all duration-300 cursor-pointer"
           >
             Artes Exclusivas
-          </button>
-
-          <button
-            onClick={() => onNavigateSection('piercings-section')}
-            className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-zinc-900/90 hover:bg-zinc-800 text-zinc-100 font-semibold text-xs uppercase tracking-wider border border-zinc-700 hover:border-amber-400/50 flex items-center justify-center gap-2 transition-all duration-200"
-          >
-            Piercing & Joalheria
           </button>
 
           <a
             href={`https://wa.me/${homeConfig.whatsappNumber}?text=${encodeURIComponent('Olá! Gostaria de falar com o atendimento da Royal Arte e Joias.')}`}
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full sm:w-auto px-6 py-3.5 rounded-full bg-emerald-600/90 hover:bg-emerald-500 text-white font-semibold text-xs uppercase tracking-wider flex items-center justify-center gap-2 transition-all duration-200"
+            className="w-full sm:w-auto px-8 py-3.5 bg-transparent hover:text-[#c59b27] text-zinc-300 font-medium text-xs uppercase tracking-[0.2em] transition-colors cursor-pointer flex items-center justify-center gap-1.5"
           >
-            <MessageCircle className="w-4 h-4" />
-            <span>WhatsApp (61) 99664-9937</span>
+            <span>Contato WhatsApp</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </a>
-        </div>
-
-        {/* Key Highlights */}
-        <div className="mt-12 pt-8 border-t border-zinc-800/60 grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-4xl text-left">
-          <div className="flex items-center gap-3 p-3.5 rounded-xl bg-[#0f111a]/80 border border-zinc-800/80 backdrop-blur-sm">
-            <div className="p-2.5 rounded-lg bg-amber-500/10 text-amber-400">
-              <Truck className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-xs font-semibold text-zinc-100">Envio Express DF</div>
-              <div className="text-[11px] text-zinc-400">Entrega rápida motoboy ou retirada gratuita</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 p-3.5 rounded-xl bg-[#0f111a]/80 border border-zinc-800/80 backdrop-blur-sm">
-            <div className="p-2.5 rounded-lg bg-emerald-500/10 text-emerald-400">
-              <ShieldCheck className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-xs font-semibold text-zinc-100">100% Produtos Originais</div>
-              <div className="text-[11px] text-zinc-400">Registro Anvisa e laudos sanitários</div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 p-3.5 rounded-xl bg-[#0f111a]/80 border border-zinc-800/80 backdrop-blur-sm">
-            <div className="p-2.5 rounded-lg bg-amber-500/10 text-amber-400">
-              <CheckCircle2 className="w-5 h-5" />
-            </div>
-            <div>
-              <div className="text-xs font-semibold text-zinc-100">Shopping Liberty Mall</div>
-              <div className="text-[11px] text-zinc-400">Asa Norte, Brasília • Seg à Sex: 09h às 21h</div>
-            </div>
-          </div>
         </div>
       </div>
 
-      {/* Subtle Bottom Arrow */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 text-zinc-500 animate-bounce">
-        <ChevronDown className="w-5 h-5" />
+      {/* Subtle Scroll Indicator */}
+      <div 
+        onClick={() => onNavigateSection('tatuagens-section')}
+        className="absolute bottom-6 left-1/2 -translate-x-1/2 text-zinc-500 hover:text-white transition-colors cursor-pointer flex flex-col items-center gap-1 text-[10px] uppercase tracking-widest font-mono"
+      >
+        <span>Rolar</span>
+        <ChevronDown className="w-4 h-4 animate-bounce" />
       </div>
     </section>
   );

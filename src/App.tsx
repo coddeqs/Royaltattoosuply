@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { Header } from './components/Header';
 import { HeroBanner } from './components/HeroBanner';
 import { BenefitsBar } from './components/BenefitsBar';
-import { CircularCategoryShowcase } from './components/CircularCategoryShowcase';
 import { WixShowcaseSection } from './components/WixShowcaseSection';
 import { ProductCard } from './components/ProductCard';
 import { ProductModal } from './components/ProductModal';
@@ -15,19 +14,15 @@ import { WhatsAppFloat } from './components/WhatsAppFloat';
 import { Footer } from './components/Footer';
 import { SitePreloader } from './components/SitePreloader';
 import { CookieBanner } from './components/CookieBanner';
-import { FloatingParticlesBackground } from './components/FloatingParticlesBackground';
 import { ProductItem, ProductCategory, CartItem, HomePageConfig } from './types';
 import { productsService } from './services/productsService';
 import { 
-  Sparkles, 
-  Filter, 
   ArrowUpDown, 
   CheckCircle2, 
   ArrowUp, 
-  Flame, 
   X,
   Search,
-  Package
+  Filter
 } from 'lucide-react';
 
 export function App() {
@@ -35,7 +30,7 @@ export function App() {
   const [homeConfig, setHomeConfig] = useState<HomePageConfig>(() => productsService.getHomePageConfig());
   const [currentView, setCurrentView] = useState<'store' | 'customer'>('store');
 
-  // Subscribe to updates from products service
+  // Subscriptions to products service
   useEffect(() => {
     const unsubProd = productsService.subscribe((list) => setProducts(list));
     const unsubConf = productsService.subscribeHomePageConfig((conf) => setHomeConfig(conf));
@@ -63,7 +58,7 @@ export function App() {
     }
   }, [cart]);
 
-  // Filtering & Search State
+  // Filtering & Search
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory>('todos');
   const [selectedBrand, setSelectedBrand] = useState<string>('Todas');
   const [searchQuery, setSearchQuery] = useState<string>('');
@@ -88,7 +83,7 @@ export function App() {
       if (total > 0) {
         setScrollProgress((window.scrollY / total) * 100);
       }
-      setShowBackToTop(window.scrollY > 400);
+      setShowBackToTop(window.scrollY > 500);
     };
     window.addEventListener('scroll', handleScroll, { passive: true });
     return () => window.removeEventListener('scroll', handleScroll);
@@ -127,8 +122,8 @@ export function App() {
       return [...prev, { product, quantity }];
     });
 
-    setToast(`"${product.name}" adicionado à sacola!`);
-    setTimeout(() => setToast(null), 3500);
+    setToast(`"${product.name}" adicionado à sacola.`);
+    setTimeout(() => setToast(null), 3000);
   };
 
   const handleUpdateQuantity = (productId: string, quantity: number) => {
@@ -162,10 +157,16 @@ export function App() {
     return ['Todas', ...Array.from(set).sort()];
   }, [products]);
 
-  // Featured / Best Sellers products
-  const bestSellers = useMemo(() => {
-    return products.filter((p) => p.isBestSeller || p.isFeatured).slice(0, 4);
-  }, [products]);
+  // Categories list
+  const categoryTabs: { id: ProductCategory; label: string }[] = [
+    { id: 'todos', label: 'Todos os Produtos' },
+    { id: 'tintas', label: 'Tintas & Pigmentos' },
+    { id: 'cartuchos', label: 'Cartuchos Cirúrgicos' },
+    { id: 'biosseguranca', label: 'Biossegurança & EPIs' },
+    { id: 'cuidados', label: 'Cuidados & Transfers' },
+    { id: 'acessorios', label: 'Acessórios & Treino' },
+    { id: 'coworking', label: 'Bancadas & Espaço' },
+  ];
 
   // Filtered & Sorted Catalog
   const filteredProducts = useMemo(() => {
@@ -205,26 +206,23 @@ export function App() {
   }, [products, selectedCategory, selectedBrand, searchQuery, sortBy]);
 
   return (
-    <div className="min-h-screen bg-[#090a0f] text-[#f3f4f6] flex flex-col relative selection:bg-[#d4af37]/30 selection:text-[#fef08a]">
+    <div className="min-h-screen bg-[#08090c] text-[#f3f4f6] flex flex-col relative selection:bg-[#c59b27]/30 selection:text-white">
       {/* Site Preloader */}
       <SitePreloader />
 
-      {/* Ambient Floating Particles */}
-      <FloatingParticlesBackground />
-
-      {/* Scroll Progress Bar */}
+      {/* Top Scroll Indicator */}
       <div
-        className="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-[#8c6d15] via-[#d4af37] to-[#f5d77f] z-50 transition-all duration-150"
+        className="fixed top-0 left-0 h-[2px] bg-[#c59b27] z-50 transition-all duration-150"
         style={{ width: `${scrollProgress}%` }}
       />
 
-      {/* Toast Notification */}
+      {/* Toast Notification (Minimalist) */}
       {toast && (
-        <div className="fixed top-20 right-4 z-50 max-w-sm p-4 rounded-2xl bg-[#121422] border border-[#c59b27]/40 text-xs text-white shadow-2xl flex items-center gap-3 animate-in slide-in-from-top duration-300">
-          <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
-          <span className="font-medium">{toast}</span>
-          <button onClick={() => setToast(null)} className="ml-auto text-zinc-400 hover:text-white">
-            <X className="w-4 h-4" />
+        <div className="fixed top-20 right-6 z-50 max-w-sm px-4 py-3 bg-[#11131a] border border-white/20 text-xs text-white shadow-2xl flex items-center gap-3 animate-in slide-in-from-top duration-300">
+          <CheckCircle2 className="w-4 h-4 text-[#c59b27] flex-shrink-0" />
+          <span className="font-light">{toast}</span>
+          <button onClick={() => setToast(null)} className="ml-auto text-zinc-500 hover:text-white">
+            <X className="w-3.5 h-3.5" />
           </button>
         </div>
       )}
@@ -248,8 +246,8 @@ export function App() {
       {currentView === 'customer' ? (
         <CustomerDashboard onBackToStore={() => setCurrentView('store')} />
       ) : (
-        <main className="flex-1 relative z-10">
-          {/* Hero Banner with uploaded logo & Wix background */}
+        <main className="flex-1 w-full">
+          {/* 1. Hero Banner: Full-Bleed Parallax Strip */}
           <HeroBanner
             homeConfig={homeConfig}
             onExploreClick={() => handleNavigateSection('catalogo')}
@@ -257,88 +255,65 @@ export function App() {
             onNavigateSection={handleNavigateSection}
           />
 
-          {/* Benefits Bar */}
+          {/* 2. Benefits Bar */}
           <BenefitsBar />
 
-          {/* Circular Category Showcase */}
-          <CircularCategoryShowcase
-            onSelectCategory={(cat) => {
-              setSelectedCategory(cat);
-              handleNavigateSection('catalogo');
-            }}
-            onSelectSection={handleNavigateSection}
-          />
-
-          {/* Signature Showcases from Wix: Artes Exclusivas, Piercing e Cursos */}
+          {/* 3. Full-Width Strips from Wix (Artes Exclusivas, Piercing, Cursos) */}
           <WixShowcaseSection homeConfig={homeConfig} />
 
-          {/* Best Sellers Section */}
-          {bestSellers.length > 0 && selectedCategory === 'todos' && !searchQuery && (
-            <section className="py-14 px-4 sm:px-6 max-w-7xl mx-auto">
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-                <div>
-                  <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-[#c59b27] font-semibold mb-1">
-                    <Flame className="w-4 h-4 text-amber-500 fill-current" />
-                    <span>Mais Procurados pelos Tatuadores</span>
-                  </div>
-                  <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold text-white">
-                    Destaques de Elite da Loja
-                  </h2>
-                </div>
-                <button
-                  onClick={() => handleNavigateSection('catalogo')}
-                  className="text-xs text-amber-300 hover:text-amber-200 font-bold uppercase tracking-wider transition-colors"
-                >
-                  Ver todos os suprimentos →
-                </button>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-                {bestSellers.map((product) => (
-                  <ProductCard
-                    key={product.id}
-                    product={product}
-                    onSelect={setSelectedProduct}
-                    onAddToCart={(p) => handleAddToCart(p, 1)}
-                  />
-                ))}
-              </div>
-            </section>
-          )}
-
-          {/* Full Catalog Section: Produtos para Tatuagem */}
-          <section id="catalogo" className="py-14 px-4 sm:px-6 max-w-7xl mx-auto scroll-mt-24">
-            <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+          {/* 4. Full-Width Supply Catalog Section (Produtos para Tatuagem) */}
+          <section id="catalogo" className="w-full py-20 px-6 sm:px-12 max-w-[1440px] mx-auto scroll-mt-20">
+            {/* Section Header */}
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-white/10">
               <div>
-                <div className="inline-flex items-center gap-1.5 text-xs font-mono uppercase tracking-widest text-[#c59b27] font-semibold mb-1">
-                  <Sparkles className="w-3.5 h-3.5 text-[#f5d77f]" />
-                  <span>Produtos para Tatuagem & Piercing</span>
-                </div>
-                <h2 className="font-['Cinzel'] text-2xl sm:text-3xl font-bold text-white">
-                  Vitrine Oficial Royal Tattoo Supply
+                <p className="text-[11px] tracking-[0.3em] uppercase text-[#c59b27] font-medium mb-2">
+                  Distribuidora Oficial • Royal Supply
+                </p>
+                <h2 className="font-['Cinzel'] text-3xl sm:text-4xl font-normal text-white tracking-[0.08em]">
+                  PRODUTOS PARA TATUAGEM
                 </h2>
               </div>
               <div className="text-xs text-zinc-400 font-mono">
-                Exibindo <strong className="text-amber-300">{filteredProducts.length}</strong> produtos
+                {filteredProducts.length} itens disponíveis para envio imediato
               </div>
             </div>
 
-            {/* Filter Bar */}
-            <div className="p-4 rounded-2xl bg-[#10121a] border border-zinc-800/80 mb-8 flex flex-wrap items-center justify-between gap-4">
+            {/* Department Category Text Tabs */}
+            <div className="flex items-center gap-6 overflow-x-auto pb-4 mb-8 border-b border-white/5 scrollbar-none text-xs uppercase tracking-[0.15em] font-medium text-zinc-400">
+              {categoryTabs.map((tab) => {
+                const isActive = selectedCategory === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setSelectedCategory(tab.id)}
+                    className={`pb-2 whitespace-nowrap transition-colors relative cursor-pointer ${
+                      isActive ? 'text-white font-semibold' : 'hover:text-zinc-200'
+                    }`}
+                  >
+                    {tab.label}
+                    {isActive && (
+                      <span className="absolute bottom-0 left-0 w-full h-[2px] bg-[#c59b27]" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Filter & Sort Utility Bar */}
+            <div className="flex flex-wrap items-center justify-between gap-4 mb-8 pb-4">
               {/* Brands Filter */}
-              <div className="flex items-center gap-2 overflow-x-auto max-w-full pb-1 sm:pb-0 scrollbar-none">
-                <span className="text-xs text-zinc-400 font-medium flex items-center gap-1 mr-1">
-                  <Filter className="w-3.5 h-3.5 text-[#c59b27]" />
+              <div className="flex items-center gap-2 overflow-x-auto scrollbar-none text-xs">
+                <span className="text-zinc-500 uppercase tracking-widest font-mono text-[10px] mr-1">
                   Marca:
                 </span>
                 {brands.map((b) => (
                   <button
                     key={b}
                     onClick={() => setSelectedBrand(b)}
-                    className={`text-xs px-3 py-1.5 rounded-lg font-medium transition-all ${
+                    className={`px-3 py-1 rounded transition-colors cursor-pointer text-xs ${
                       selectedBrand === b
-                        ? 'bg-zinc-800 text-amber-300 font-bold border border-amber-500/40'
-                        : 'text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800/40'
+                        ? 'bg-white text-black font-semibold'
+                        : 'text-zinc-400 hover:text-white bg-zinc-900/60 border border-white/5'
                     }`}
                   >
                     {b}
@@ -346,34 +321,29 @@ export function App() {
                 ))}
               </div>
 
-              {/* Sorting */}
-              <div className="flex items-center gap-2 ml-auto">
-                <span className="text-xs text-zinc-400 font-medium flex items-center gap-1">
-                  <ArrowUpDown className="w-3.5 h-3.5 text-[#c59b27]" />
-                  Ordenar:
-                </span>
+              {/* Sort Dropdown */}
+              <div className="flex items-center gap-2 text-xs text-zinc-400">
+                <span className="uppercase tracking-widest font-mono text-[10px]">Ordenar por:</span>
                 <select
                   value={sortBy}
                   onChange={(e) => setSortBy(e.target.value as any)}
-                  className="bg-[#161826] border border-zinc-800 rounded-xl px-3 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-amber-400"
+                  className="bg-[#10121a] border border-white/10 rounded px-3 py-1.5 text-xs text-zinc-200 focus:outline-none focus:border-[#c59b27] cursor-pointer"
                 >
                   <option value="default">Relevância</option>
                   <option value="price_asc">Menor Preço</option>
                   <option value="price_desc">Maior Preço</option>
-                  <option value="name">Nome (A - Z)</option>
+                  <option value="name">Ordem Alfabética</option>
                 </select>
               </div>
             </div>
 
-            {/* Products Grid */}
+            {/* Products Grid (Expansive 4-column layout) */}
             {filteredProducts.length === 0 ? (
-              <div className="py-20 text-center space-y-4">
-                <div className="w-16 h-16 rounded-full bg-zinc-900 mx-auto flex items-center justify-center border border-zinc-800">
-                  <Search className="w-8 h-8 text-zinc-600" />
-                </div>
-                <h3 className="text-base font-bold text-zinc-200">Nenhum produto encontrado</h3>
-                <p className="text-xs text-zinc-400 max-w-sm mx-auto">
-                  Não encontramos produtos correspondentes ao filtro ou busca selecionada. Tente limpar os filtros.
+              <div className="py-24 text-center space-y-4 border border-white/5 bg-[#0b0c10] p-12">
+                <Search className="w-8 h-8 text-zinc-600 mx-auto" />
+                <h3 className="text-base font-normal text-white">Nenhum produto encontrado</h3>
+                <p className="text-xs text-zinc-400 max-w-sm mx-auto font-light">
+                  Tente alterar os termos de busca ou selecionar outra categoria.
                 </p>
                 <button
                   onClick={() => {
@@ -381,9 +351,9 @@ export function App() {
                     setSelectedBrand('Todas');
                     setSearchQuery('');
                   }}
-                  className="px-5 py-2 rounded-xl bg-amber-500/20 text-amber-300 text-xs font-semibold hover:bg-amber-500/30 transition-all border border-amber-500/30"
+                  className="px-6 py-2.5 bg-white text-black text-xs uppercase tracking-widest font-semibold hover:bg-zinc-200 transition-colors"
                 >
-                  Limpar Todos os Filtros
+                  Limpar Filtros
                 </button>
               </div>
             ) : (
@@ -400,7 +370,7 @@ export function App() {
             )}
           </section>
 
-          {/* Studio & Coworking Section */}
+          {/* 5. Full-Width Strip: Studio, Coworking & Localização */}
           <StudioCoworkingSection homeConfig={homeConfig} />
         </main>
       )}
@@ -411,17 +381,17 @@ export function App() {
       {/* Cookie Banner */}
       <CookieBanner />
 
-      {/* Floating Elements */}
+      {/* WhatsApp Float */}
       <WhatsAppFloat homeConfig={homeConfig} />
 
       {/* Back to Top */}
       {showBackToTop && (
         <button
           onClick={scrollToTop}
-          className="fixed bottom-24 right-6 z-40 p-3 rounded-full bg-[#121422] border border-[#c59b27]/40 text-amber-300 hover:text-white shadow-xl hover:scale-105 active:scale-95 transition-all"
+          className="fixed bottom-24 right-6 z-40 p-3 bg-[#11131a] border border-white/20 text-white hover:text-[#c59b27] hover:border-[#c59b27] transition-all cursor-pointer shadow-2xl"
           title="Voltar ao Topo"
         >
-          <ArrowUp className="w-5 h-5" />
+          <ArrowUp className="w-4 h-4" />
         </button>
       )}
 

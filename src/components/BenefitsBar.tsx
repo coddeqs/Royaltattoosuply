@@ -1,48 +1,43 @@
 import React from 'react';
-import { Truck, ShieldCheck, CreditCard, Award } from 'lucide-react';
+import { Truck, ShieldCheck, CreditCard, MapPin } from 'lucide-react';
 
 export const BenefitsBar: React.FC = () => {
   const benefits = [
     {
       icon: Truck,
-      title: 'Entrega Express DF & Brasil',
-      desc: 'Motoboy rápido para o DF ou envio via Sedex/Jadlog para todo o país.',
+      title: 'Entrega Express DF',
+      desc: 'Motoboy no mesmo dia para estúdios do DF ou Sedex Brasil.',
     },
     {
       icon: ShieldCheck,
-      title: 'Registro Anvisa & Autenticidade',
-      desc: 'Tintas e cartuchos com selo de autenticidade e laudos sanitários.',
+      title: 'Autenticidade & Anvisa',
+      desc: 'Pigmentos e cartuchos 100% originais com laudo sanitário.',
     },
     {
       icon: CreditCard,
-      title: 'Desconto no PIX & até 12x',
-      desc: 'Condições especiais para tatuadores e estúdios parceiros.',
+      title: 'Condições Especiais',
+      desc: '5% de desconto no PIX ou até 12x no cartão de crédito.',
     },
     {
-      icon: Award,
-      title: 'Curadoria de Artistas Profissionais',
-      desc: 'Materiais testados e aprovados na rotina diária do Royal Tattoo Studio.',
+      icon: MapPin,
+      title: 'Shopping Liberty Mall',
+      desc: 'Retirada rápida no local na Asa Norte, Brasília.',
     },
   ];
 
   return (
-    <div className="border-b border-[#c59b27]/15 bg-[#0a0c12]/90 py-6 px-4">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div className="w-full border-b border-white/10 bg-[#06070a] py-8 px-6 sm:px-12">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
         {benefits.map((b, i) => {
           const Icon = b.icon;
           return (
-            <div
-              key={i}
-              className="flex items-start gap-3.5 p-3 rounded-xl bg-zinc-900/30 border border-zinc-800/40 hover:border-amber-500/30 transition-all group"
-            >
-              <div className="p-2.5 rounded-lg bg-gradient-to-br from-[#c59b27]/20 to-[#8c6d15]/10 text-[#d4af37] border border-[#c59b27]/30 group-hover:scale-110 transition-transform">
-                <Icon className="w-5 h-5" />
-              </div>
+            <div key={i} className="flex items-center gap-4 text-left">
+              <Icon className="w-5 h-5 text-[#c59b27] flex-shrink-0" />
               <div>
-                <h4 className="text-xs font-bold text-zinc-100 uppercase tracking-wide group-hover:text-amber-300 transition-colors">
+                <h4 className="text-xs font-medium text-white uppercase tracking-wider">
                   {b.title}
                 </h4>
-                <p className="text-[12px] text-zinc-400 mt-0.5 leading-snug font-light">
+                <p className="text-[11px] text-zinc-400 font-light mt-0.5 leading-snug">
                   {b.desc}
                 </p>
               </div>
