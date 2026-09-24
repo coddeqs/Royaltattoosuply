@@ -1,15 +1,15 @@
 import { ProductItem, StoreCategory, HomePageConfig } from '../types';
 
 export const INITIAL_HOME_CONFIG: HomePageConfig = {
-  announcementText: '🔥 Envio Express em até 2h para todo o DF • Loja Física no Liberty Mall Asa Norte • WhatsApp: (61) 98357-1904',
-  heroTitle: 'EQUIPAMENTOS DE ELITE PARA TATUAGEM & PIERCING',
-  heroSubtitle: 'Distribuidora oficial das melhores marcas mundiais: tintas importadas, cartuchos cirúrgicos de precisão, biossegurança rigorosa e coworking exclusivo no coração de Brasília.',
-  heroBadge: 'DISTRIBUIDORA OFICIAL • ROYAL SUPPLY & STUDIO',
-  heroButtonText: 'Explorar Catálogo Completo',
-  whatsappNumber: '5561983571904',
-  whatsappDisplay: '(61) 98357-1904',
+  announcementText: '🔥 Envio Express em até 2h para o DF • Shopping Liberty Mall, Asa Norte • WhatsApp: (61) 99664-9937',
+  heroTitle: 'ROYAL ARTE E JOIAS',
+  heroSubtitle: 'Conheça nossas artes corporais exclusivas, feitas com materiais de alta qualidade e design único para expressar sua individualidade.',
+  heroBadge: 'ROYAL TATTOO STUDIO • SUPPLY & JOIAS',
+  heroButtonText: 'Ver Produtos para Tatuagem',
+  whatsappNumber: '5561996649937',
+  whatsappDisplay: '(61) 99664-9937',
   storeAddress: 'SCN Q 2 Bloco D, Shopping Liberty Mall, Royal Tattoo - Asa Norte, Brasília - DF, 70077-900',
-  businessHours: 'Segunda a Sexta: 09:00 às 21:00 | Sábado: 09:00 às 18:00 | Domingo: Horários Agendados',
+  businessHours: 'Segunda a Sexta : 09:00 às 21:00 | Domingo: Somente horários agendados',
   instagramSupply: 'https://instagram.com/royaltattoo.supply',
   instagramStudio: 'https://instagram.com/royaltattoo.studio',
 };
@@ -19,7 +19,7 @@ export const STORE_CATEGORIES: StoreCategory[] = [
   { id: 'tintas', name: 'Tintas & Pigmentos', subtitle: 'Dynamic & Importadas', icon: 'Droplets' },
   { id: 'cartuchos', name: 'Cartuchos & Agulhas', subtitle: 'Arkham, Scarlat & WJX', icon: 'Zap' },
   { id: 'biosseguranca', name: 'Biossegurança & Higiene', subtitle: 'EPIs & Assepsia', icon: 'ShieldCheck' },
-  { id: 'cuidados', name: 'Cuidados & Cicatrização', subtitle: 'Transfers, Vaselinas & Géis', icon: 'HeartHandshake' },
+  { id: 'cuidados', name: 'Cuidados & Transfers', subtitle: 'Transfers, Vaselinas & Géis', icon: 'HeartHandshake' },
   { id: 'acessorios', name: 'Acessórios & Treino', subtitle: 'Peles Artificiais & Suportes', icon: 'Sliders' },
   { id: 'coworking', name: 'Espaço & Bancadas', subtitle: 'Locação para Artistas', icon: 'Store' },
 ];
