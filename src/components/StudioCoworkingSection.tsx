@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, MapPin, Clock, Phone, Mail } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { HomePageConfig } from '../types';
 
 interface StudioCoworkingSectionProps {
@@ -65,50 +65,6 @@ export const StudioCoworkingSection: React.FC<StudioCoworkingSectionProps> = ({
               <span>Consultar Vagas de Bancada</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </a>
-          </div>
-        </div>
-      </div>
-
-      {/* Location Bar (Nossa Loja) */}
-      <div id="nossa-loja" className="w-full border-t border-white/10 bg-[#08090c] py-16 px-6 sm:px-12">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
-          <div>
-            <span className="text-[10px] tracking-[0.35em] uppercase text-[#c59b27] font-medium block mb-2">
-              Endereço
-            </span>
-            <h4 className="font-['Cinzel'] text-xl font-normal text-white mb-2">
-              Shopping Liberty Mall
-            </h4>
-            <p className="text-xs text-zinc-400 font-light leading-relaxed">
-              {homeConfig.storeAddress}
-            </p>
-          </div>
-
-          <div>
-            <span className="text-[10px] tracking-[0.35em] uppercase text-[#c59b27] font-medium block mb-2">
-              Funcionamento
-            </span>
-            <h4 className="font-['Cinzel'] text-xl font-normal text-white mb-2">
-              Horários
-            </h4>
-            <p className="text-xs text-zinc-400 font-light leading-relaxed">
-              Segunda a Sexta : 09:00 às 21:00<br />
-              Domingo: Somente horários agendados
-            </p>
-          </div>
-
-          <div>
-            <span className="text-[10px] tracking-[0.35em] uppercase text-[#c59b27] font-medium block mb-2">
-              Canais Oficiais
-            </span>
-            <h4 className="font-['Cinzel'] text-xl font-normal text-white mb-2">
-              Atendimento
-            </h4>
-            <p className="text-xs text-zinc-400 font-light leading-relaxed">
-              Tel: (61) 99664-9937<br />
-              Email: tattooesupply@gmail.com<br />
-              Instagram: @royaltattoo.studio
-            </p>
           </div>
         </div>
       </div>

@@ -77,3 +77,43 @@ export interface OrderCustomerInfo {
   paymentMethod: 'pix' | 'credit_card' | 'whatsapp';
   notes?: string;
 }
+
+export type UserRole = 'admin' | 'customer';
+
+export interface User {
+  id: string;
+  name: string;
+  email: string;
+  phone?: string;
+  role: UserRole;
+  createdAt: string;
+}
+
+export type OrderStatus = 'pending' | 'paid' | 'preparing' | 'shipped' | 'delivered' | 'cancelled';
+
+export interface OrderItem {
+  id: string;
+  name: string;
+  price: number;
+  quantity: number;
+  image?: string;
+  brand?: string;
+}
+
+export interface Order {
+  id: string;
+  orderNumber: string;
+  createdAt: string;
+  customer: OrderCustomerInfo;
+  items: OrderItem[];
+  subtotal: number;
+  discount: number;
+  shipping: number;
+  total: number;
+  status: OrderStatus;
+  paymentMethod: 'pix' | 'credit_card' | 'whatsapp';
+  deliveryMethod: 'pickup_liberty' | 'express_df' | 'correios_sedex';
+  trackingCode?: string;
+  notes?: string;
+}
+

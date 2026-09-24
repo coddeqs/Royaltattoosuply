@@ -15,6 +15,7 @@ import {
   Building
 } from 'lucide-react';
 import { CartItem, HomePageConfig } from '../types';
+import { ordersService } from '../services/ordersService';
 
 interface CheckoutModalProps {
   isOpen: boolean;
@@ -72,8 +73,41 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
       return;
     }
 
-    const generatedId = 'ROYAL-' + Math.floor(100000 + Math.random() * 900000);
-    setOrderId(generatedId);
+    const created = ordersService.createOrder({
+      customer: {
+        fullName,
+        phone,
+        email: email || 'cliente@royal.com.br',
+        cpf,
+        street,
+        number,
+        neighborhood,
+        city,
+        state,
+        cep,
+        deliveryMethod: deliveryMethod === 'pickup' ? 'pickup_liberty' : deliveryMethod === 'express_df' ? 'express_df' : 'correios_sedex',
+        paymentMethod: paymentMethod === 'pix' ? 'pix' : paymentMethod === 'credit' ? 'credit_card' : 'whatsapp',
+        notes
+      },
+      items: cart.map(i => ({
+        id: i.product.id,
+        name: i.product.name,
+        price: i.product.price,
+        quantity: i.quantity,
+        brand: i.product.brand,
+        image: i.product.image
+      })),
+      subtotal,
+      discount: pixDiscount,
+      shipping: shippingCost,
+      total,
+      status: paymentMethod === 'pix' ? 'paid' : 'pending',
+      paymentMethod: paymentMethod === 'pix' ? 'pix' : paymentMethod === 'credit' ? 'credit_card' : 'whatsapp',
+      deliveryMethod: deliveryMethod === 'pickup' ? 'pickup_liberty' : deliveryMethod === 'express_df' ? 'express_df' : 'correios_sedex',
+      notes: notes || undefined
+    });
+
+    setOrderId(created.orderNumber);
     setOrderConfirmed(true);
     onOrderCompleted();
   };
