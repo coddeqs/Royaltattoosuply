@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   X, 
   CheckCircle2, 
@@ -34,13 +34,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
 }) => {
   if (!isOpen) return null;
 
-  // Form State
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [cpf, setCpf] = useState('');
   
-  // Delivery State
   const [deliveryMethod, setDeliveryMethod] = useState<'pickup' | 'express_df' | 'sedex'>('pickup');
   const [cep, setCep] = useState('70077-900');
   const [street, setStreet] = useState('');
@@ -50,13 +48,11 @@ export const CheckoutModal: React.FC<CheckoutModalProps> = ({
   const [state, setState] = useState('DF');
   const [notes, setNotes] = useState('');
 
-  // Payment Method
   const [paymentMethod, setPaymentMethod] = useState<'pix' | 'credit' | 'whatsapp'>('pix');
   const [isCopied, setIsCopied] = useState(false);
   const [orderConfirmed, setOrderConfirmed] = useState(false);
   const [orderId, setOrderId] = useState('');
 
-  // Calculations
   const subtotal = cart.reduce((acc, item) => acc + item.product.price * item.quantity, 0);
   const shippingCost = deliveryMethod === 'pickup' ? 0 : deliveryMethod === 'express_df' ? 20 : 35;
   const pixDiscount = paymentMethod === 'pix' ? subtotal * 0.05 : 0;

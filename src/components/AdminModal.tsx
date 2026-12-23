@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   X, 
   Plus, 
@@ -36,7 +36,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({
   const [editingProduct, setEditingProduct] = useState<ProductItem | null>(null);
   const [saveSuccess, setSaveSuccess] = useState(false);
 
-  // New/Edit Product Form
   const [formName, setFormName] = useState('');
   const [formBrand, setFormBrand] = useState('Dynamic Ink');
   const [formCategory, setFormCategory] = useState<ProductCategory>('tintas');
@@ -47,7 +46,6 @@ export const AdminModal: React.FC<AdminModalProps> = ({
   const [formDescription, setFormDescription] = useState('');
   const [formBadge, setFormBadge] = useState('');
 
-  // Config Form
   const [announcement, setAnnouncement] = useState(homeConfig.announcementText);
   const [heroTitle, setHeroTitle] = useState(homeConfig.heroTitle);
   const [heroSubtitle, setHeroSubtitle] = useState(homeConfig.heroSubtitle);

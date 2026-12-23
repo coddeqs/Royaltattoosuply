@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+﻿import React, { useState, useEffect, useRef } from 'react';
 import { 
   ShoppingBag, 
   Search, 
@@ -56,11 +56,6 @@ export const Header: React.FC<HeaderProps> = ({
   const lastScrollY = useRef(0);
   const isInputFocused = useRef(false);
 
-  // IVRelojoaria scroll behavior:
-  // - Top static header sits at the top.
-  // - Scrolling DOWN past 100px: floating header is hidden (-translate-y-full)
-  // - Scrolling UP anywhere: floating header slides down with logo, nav, search, account, cart!
-  // - At the top (< 90px): floating header is hidden because normal header is visible.
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;

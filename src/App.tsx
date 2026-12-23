@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import { Header } from './components/Header';
 import { HeroBanner } from './components/HeroBanner';
 import { BenefitsBar } from './components/BenefitsBar';
@@ -31,7 +31,6 @@ export function App() {
   const [currentView, setCurrentView] = useState<'store' | 'customer' | 'admin'>('store');
   const [currentUser, setCurrentUser] = useState<User | null>(() => authService.getCurrentUser());
 
-  // Subscriptions to services
   useEffect(() => {
     const unsubProd = productsService.subscribe((list) => setProducts(list));
     const unsubConf = productsService.subscribeHomePageConfig((conf) => setHomeConfig(conf));
@@ -43,7 +42,6 @@ export function App() {
     };
   }, []);
 
-  // Cart State (Persisted in localStorage)
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
       const saved = localStorage.getItem('royal_cart');
@@ -61,19 +59,16 @@ export function App() {
     }
   }, [cart]);
 
-  // Filtering & Search
   const [selectedCategory, setSelectedCategory] = useState<ProductCategory>('todos');
   const [selectedBrand, setSelectedBrand] = useState<string>('Todas');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [sortBy, setSortBy] = useState<'default' | 'price_asc' | 'price_desc' | 'name'>('default');
 
-  // Modals & Drawers
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [isCheckoutOpen, setIsCheckoutOpen] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<ProductItem | null>(null);
 
-  // Toast notification
   const [toast, setToast] = useState<string | null>(null);
 
   const showToastNotification = (msg: string) => {
@@ -81,7 +76,6 @@ export function App() {
     setTimeout(() => setToast(null), 3500);
   };
 
-  // Scroll Progress & Back to Top
   const [scrollProgress, setScrollProgress] = useState(0);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
@@ -116,7 +110,6 @@ export function App() {
     }
   };
 
-  // Cart actions
   const handleAddToCart = (product: ProductItem, quantity: number = 1) => {
     setCart((prev) => {
       const existing = prev.find((item) => item.product.id === product.id);
@@ -157,14 +150,12 @@ export function App() {
     return cart.reduce((acc, item) => acc + item.quantity, 0);
   }, [cart]);
 
-  // Unique brands
   const brands = useMemo(() => {
     const set = new Set<string>();
     products.forEach((p) => set.add(p.brand));
     return ['Todas', ...Array.from(set).sort()];
   }, [products]);
 
-  // Categories list
   const categoryTabs: { id: ProductCategory; label: string }[] = [
     { id: 'todos', label: 'Todos os Produtos' },
     { id: 'tintas', label: 'Tintas & Pigmentos' },
@@ -175,21 +166,17 @@ export function App() {
     { id: 'coworking', label: 'Bancadas & Espaço' },
   ];
 
-  // Filtered & Sorted Catalog
   const filteredProducts = useMemo(() => {
     let list = [...products];
 
-    // Category filter
     if (selectedCategory !== 'todos') {
       list = list.filter((p) => p.category === selectedCategory);
     }
 
-    // Brand filter
     if (selectedBrand !== 'Todas') {
       list = list.filter((p) => p.brand === selectedBrand);
     }
 
-    // Search query
     if (searchQuery.trim()) {
       const q = searchQuery.toLowerCase();
       list = list.filter(
@@ -200,7 +187,6 @@ export function App() {
       );
     }
 
-    // Sort
     if (sortBy === 'price_asc') {
       list.sort((a, b) => a.price - b.price);
     } else if (sortBy === 'price_desc') {
@@ -212,7 +198,6 @@ export function App() {
     return list;
   }, [products, selectedCategory, selectedBrand, searchQuery, sortBy]);
 
-  // Admin View
   if (currentView === 'admin' && currentUser && currentUser.role === 'admin') {
     return (
       <AdminPanel
@@ -228,7 +213,6 @@ export function App() {
     );
   }
 
-  // Customer Dashboard View
   if (currentView === 'customer') {
     return (
       <CustomerDashboard
@@ -239,7 +223,6 @@ export function App() {
     );
   }
 
-  // Default Store View
   return (
     <div className="min-h-screen bg-[#08090c] text-[#f3f4f6] flex flex-col relative selection:bg-[#c59b27]/30 selection:text-white">
       {/* Site Preloader */}

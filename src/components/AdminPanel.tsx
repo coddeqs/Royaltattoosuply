@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+﻿import React, { useState, useEffect, useMemo } from 'react';
 import { 
   Package, 
   PlusCircle, 
@@ -78,12 +78,10 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   onLogout,
   homeConfig: initialHomeConfig,
 }) => {
-  // Navigation Tabs (11 Complete Modules matching IVRelojoaria)
   const [activeTab, setActiveTab] = useState<
     'dashboard' | 'products' | 'new-product' | 'categories' | 'brands' | 'home-manager' | 'orders' | 'coupons' | 'media' | 'integrations' | 'users'
   >('dashboard');
 
-  // Live Data States
   const [products, setProducts] = useState<ProductItem[]>(() => productsService.getAll());
   const [orders, setOrders] = useState<Order[]>(() => ordersService.getAll());
   const [brands, setBrands] = useState<BrandItem[]>(() => brandsService.getAll());
@@ -93,7 +91,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [users, setUsers] = useState<User[]>(() => authService.getAllUsers());
   const [homeConfig, setHomeConfig] = useState<HomePageConfig>(initialHomeConfig);
 
-  // Filters
   const [productSearch, setProductSearch] = useState('');
   const [categoryFilter, setCategoryFilter] = useState<ProductCategory | 'todos'>('todos');
   const [stockFilter, setStockFilter] = useState<'all' | 'in_stock' | 'out_of_stock'>('all');
@@ -101,13 +98,11 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
   const [statusFilter, setStatusFilter] = useState<string>('all');
   const [mediaCategory, setMediaCategory] = useState<MediaAsset['category'] | 'all'>('all');
 
-  // Modal / Selection States
   const [editingProduct, setEditingProduct] = useState<ProductItem | null>(null);
   const [selectedNfeOrder, setSelectedNfeOrder] = useState<Order | null>(null);
   const [selectedOrderDetails, setSelectedOrderDetails] = useState<Order | null>(null);
   const [trackingInput, setTrackingInput] = useState<{ [orderId: string]: string }>({});
 
-  // Product Form State
   const [productForm, setProductForm] = useState<Partial<ProductItem>>({
     name: '',
     brand: 'Dynamic Ink',
@@ -129,7 +124,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     }
   });
 
-  // Brand Form State
   const [newBrandForm, setNewBrandForm] = useState<Partial<BrandItem>>({
     name: '',
     country: 'Brasil',
@@ -138,7 +132,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     website: ''
   });
 
-  // Coupon Form State
   const [newCouponForm, setNewCouponForm] = useState<Partial<Coupon>>({
     code: '',
     discountType: 'percentage',
@@ -148,17 +141,14 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     validUntil: '2026-12-31'
   });
 
-  // Media Upload Input
   const [newMediaUrl, setNewMediaUrl] = useState('');
   const [newMediaName, setNewMediaName] = useState('');
   const [newMediaCat, setNewMediaCat] = useState<MediaAsset['category']>('products');
 
-  // Master Switch for Online Checkout
   const [isOnlineCheckoutEnabled, setIsOnlineCheckoutEnabled] = useState<boolean>(() => {
     return homeConfig.isOnlineCheckoutEnabled ?? true;
   });
 
-  // Toast feedback
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const showToast = (msg: string) => {
@@ -166,7 +156,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     setTimeout(() => setToastMessage(null), 3500);
   };
 
-  // Subscriptions to all services
   useEffect(() => {
     const unsubProd = productsService.subscribe((list) => setProducts(list));
     const unsubOrd = ordersService.subscribe((list) => setOrders(list));
@@ -184,7 +173,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     };
   }, []);
 
-  // Sync editing product to form
   useEffect(() => {
     if (editingProduct) {
       setProductForm({
@@ -195,7 +183,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     }
   }, [editingProduct]);
 
-  // Form: Save Product
   const handleSaveProduct = (e: React.FormEvent) => {
     e.preventDefault();
     if (!productForm.name || !productForm.price) {
@@ -233,7 +220,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
       showToast(`Produto "${newProd.name}" cadastrado no catálogo!`);
     }
 
-    // Reset Form
     setProductForm({
       name: '',
       brand: 'Dynamic Ink',
@@ -271,7 +257,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     showToast(`Estoque de "${product.name}": ${newQty} un`);
   };
 
-  // Orders Actions
   const handleStatusChange = (orderId: string, newStatus: OrderStatus) => {
     ordersService.updateStatus(orderId, newStatus);
     showToast(`Status do pedido atualizado para "${newStatus}".`);
@@ -302,7 +287,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     window.open(url, '_blank');
   };
 
-  // Master Checkout Switch
   const handleToggleCheckoutMaster = () => {
     const next = !isOnlineCheckoutEnabled;
     setIsOnlineCheckoutEnabled(next);
@@ -310,7 +294,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     showToast(next ? 'Checkout Online ATIVADO para clientes.' : 'Checkout Online PAUSADO (Somente WhatsApp).');
   };
 
-  // Home Config Save
   const handleSaveHomeConfig = (e: React.FormEvent) => {
     e.preventDefault();
     productsService.updateHomePageConfig({
@@ -328,7 +311,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     }
   };
 
-  // Brand Management
   const handleAddBrand = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newBrandForm.name) return;
@@ -343,7 +325,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     showToast('Nova marca cadastrada com sucesso!');
   };
 
-  // Coupon Management
   const handleAddCoupon = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newCouponForm.code || !newCouponForm.discountValue) return;
@@ -359,7 +340,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     showToast('Novo cupom de desconto ativado!');
   };
 
-  // Media Management
   const handleAddMedia = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newMediaUrl || !newMediaName) return;
@@ -379,7 +359,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     showToast('Link copiado para a área de transferência!');
   };
 
-  // User Management
   const handleToggleUserRole = (userId: string) => {
     const updated = authService.toggleUserRole(userId);
     if (updated) {
@@ -388,7 +367,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     }
   };
 
-  // Metrics
   const totalRevenue = useMemo(() => {
     return orders.reduce((acc, o) => acc + (o.status !== 'cancelled' ? o.total : 0), 0);
   }, [orders]);
@@ -401,7 +379,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     return orders.filter((o) => o.status === 'pending' || o.status === 'preparing').length;
   }, [orders]);
 
-  // Filtered Products
   const filteredProducts = useMemo(() => {
     return products.filter((p) => {
       const matchSearch = productSearch.trim() === '' || 
@@ -415,7 +392,6 @@ export const AdminPanel: React.FC<AdminPanelProps> = ({
     });
   }, [products, productSearch, categoryFilter, stockFilter]);
 
-  // Filtered Orders
   const filteredOrders = useMemo(() => {
     return orders.filter((o) => {
       const matchSearch = orderSearch.trim() === '' ||

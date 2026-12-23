@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+﻿import React, { useState, useEffect } from 'react';
 import { 
   ArrowLeft, 
   Package, 
@@ -58,7 +58,6 @@ export const CustomerDashboard: React.FC<CustomerDashboardProps> = ({
         (o.trackingCode && o.trackingCode.toLowerCase().includes(cleanSearch))
       );
     }
-    // If user is logged in and not searching, show user's orders first or all orders if none
     if (currentUser) {
       if (currentUser.role === 'admin') return true;
       return o.customer.email.toLowerCase() === currentUser.email.toLowerCase();
